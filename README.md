@@ -6,7 +6,11 @@ oceny **30 nowych związków**, w tym 2–3 związków wiodących.
 
 > **Jak pracujemy w tym repo.** Szkielety, interfejsy i TODO są przygotowane;
 > implementacja modeli i analiz jest po stronie autora. Decyzje metodologiczne są
-> spisane w [`docs/DECYZJE.md`](docs/DECYZJE.md) i mają zostać podjęte świadomie.
+> spisane w `docs/DECYZJE.md` i mają zostać podjęte świadomie.
+>
+> Katalog `docs/` (plan, decyzje, dziennik laboratoryjny) jest celowo poza
+> repozytorium — notatki robocze zostają lokalnie. Kod odwołuje się do tych
+> plików w komentarzach; szukaj ich w swoim katalogu roboczym, nie na GitHubie.
 
 ---
 
@@ -58,7 +62,7 @@ nowych związków ocena domeny stosowalności nie jest dodatkiem, jest warunkiem
 │       └── nowe_zwiazki_TEMPLATE.csv   szablon na 30 związków
 ├── models/                       zapisane modele (gitignore)
 ├── reports/figures/              wykresy do prezentacji
-└── docs/
+└── docs/                         notatki robocze, tylko lokalnie (gitignore)
     ├── PLAN.md                   plan i roadmapa w krokach
     ├── DECYZJE.md                decyzje metodologiczne do podjęcia
     └── DZIENNIK.md               dziennik laboratoryjny
@@ -90,7 +94,7 @@ Jeżeli `pip install rdkit` nie zadziała: `conda install -c conda-forge rdkit`.
 
 ## 5. Roadmapa
 
-Szczegóły, kryteria wykonania i pytania sprawdzające: [`docs/PLAN.md`](docs/PLAN.md).
+Szczegóły, kryteria wykonania i pytania sprawdzające: `docs/PLAN.md` (lokalnie).
 
 | Krok | Co | Status |
 |---|---|---|
