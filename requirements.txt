@@ -1,5 +1,3 @@
-# Przeniesione z poprzedniego projektu (ivnbl/QSAR_interpretability),
-# plus pozycje dodane pod domenę stosowalności i niepewność predykcji.
 
 # Core scientific stack
 numpy>=1.24,<2.1
@@ -8,8 +6,8 @@ scipy>=1.11
 scikit-learn>=1.3
 
 # Cheminformatics
-rdkit>=2023.9            # Morgan fingerprints, Murcko scaffolds, SMARTS
-chembl_webresource_client>=0.10.9   # opcjonalnie; src/utils.py woła REST wprost
+rdkit>=2023.9            
+chembl_webresource_client>=0.10.9  
 
 # Gradient-boosted trees
 xgboost>=2.0
@@ -24,11 +22,6 @@ captum>=0.7              # GradientSHAP dla MLP
 
 # Hyper-parameter search
 optuna>=3.4
-
-# NOWE w tym projekcie — niepewność predykcji / domena stosowalności
-# (odkomentuj to, co faktycznie wybierzesz w docs/DECYZJE.md, D5)
-# mapie>=0.2.3           # conformal prediction (przedziały predykcyjne)
-# crepes>=0.6            # alternatywa dla conformal regression
 
 # Plotting
 matplotlib>=3.7
