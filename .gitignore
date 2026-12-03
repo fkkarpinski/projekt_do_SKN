@@ -32,6 +32,9 @@ venv/
 *.db
 .cache/
 
+# Kontekst dla Claude — tylko lokalnie, nie w repo
+CLAUDE.md
+
 # System
 .DS_Store
 Thumbs.db
