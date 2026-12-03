@@ -62,8 +62,9 @@ rekordów i unikalnych struktur per receptor, zakres pKi, rozmiar overlapu.
 
 Kod: `src/splits.py` (szkielet), `notebooks/01_data.ipynb`.
 
-Wykresy EDA z poprzedniego projektu (`reference/.../01_data.ipynb`, cela 7) są
-gotowe — podmień etykiety. Dodaj panel z rozkładem liczby pomiarów per związek.
+Standardowy zestaw: rozkłady pKi per receptor, zależność między receptorami na
+zbiorze overlap, rozkład ΔpKi, liczebność scaffoldów. Dodaj panel z rozkładem
+liczby pomiarów per związek.
 
 Split scaffoldowy 70/15/15 — `utils.three_way_scaffold_split()`.
 
@@ -87,7 +88,7 @@ per podzbiór, assert na rozłączność zbiorów scaffoldów przechodzi.
 Kod: `src/models.py:train_baselines()`.
 
 RF / XGBoost / LightGBM / MLP z domyślnymi hiperparametrami. Plus **dwa
-baseline'y kontrolne, których poprzedni projekt nie miał**:
+baseline'y kontrolne**:
 
 - predykcja = średnia pKi treningu (R² ≈ 0 — sprawdzenie, że pipeline nie jest
   zepsuty w drugą stronę)
@@ -136,11 +137,11 @@ Kod: `src/applicability.py`.
 3. Kontrola zakresu deskryptorów (`descriptor_range_check`)
 4. Przedziały predykcyjne — patrz D5
 
-Dlaczego to nie jest opcjonalne: poprzedni projekt pokazał, że na kontrolach
-nieaktywnych (kofeina, atropina, nalokson) model dawał atrybucje tak duże, jak
-dla prawdziwie selektywnych leków, bo ChEMBL zawiera prawie wyłącznie związki
-aktywne i model nigdy nie widział nieaktywności. 30 nowych związków to
-dokładnie ten przypadek.
+Dlaczego to nie jest opcjonalne: model trenowany na ChEMBL nie ma pojęcia
+„nieaktywny", bo baza zawiera prawie wyłącznie związki aktywne. Dla cząsteczki
+spoza rozkładu treningowego rozdziela atrybucje między wyuczone wzorce, które
+częściowo się kasują, i zwraca dużą, pewnie wyglądającą liczbę bez podstaw.
+30 niezmierzonych związków to dokładnie ten przypadek.
 
 **Kryterium wykonania:** każda predykcja wychodzi z trzema liczbami:
 wartość, miara niepewności, flaga domeny.
@@ -222,7 +223,7 @@ Dla każdego: predykcja z przedziałem, ocena domeny, top-k fragmentów z SHAP,
 obrazek cząsteczki z zaznaczonymi fragmentami, najbliższe analogi ze zbioru
 treningowego z ich zmierzonymi pKi.
 
-Ten ostatni element jest ważny i poprzedni projekt go nie miał: pokazanie
+Ten ostatni element jest ważny: pokazanie
 "model przewiduje pKi 8.3, a najbliższy analog treningowy (Tanimoto 0.61) ma
 zmierzone 8.1" jest mocniejszym argumentem niż sama predykcja.
 
@@ -252,7 +253,10 @@ Co musi się znaleźć, żeby praca była do obrony:
 
 ## Czego nie robić (chyba że zostanie czas)
 
-- analizy MMP (168 tys. par w poprzednim projekcie — osobny projekt)
+- analizy par molekularnych (MMP) — przy zbiorach ChEMBL to dziesiątki tysięcy
+  par i osobny projekt
 - benchmarku odzyskiwania farmakoforów dla 5-HT₇ (dni pracy literaturowej, D9)
 - GNN jako trzeciej rodziny modeli
-- porównywania trzech podejść A/B/C — to był cel poprzedniego projektu, nie tego
+- porównywania wszystkich trzech sposobów modelowania pary receptorów
+  (wprost na ΔpKi / dwa niezależne modele / multi-task) — to osobne pytanie
+  metodologiczne, a nie droga do oceny 30 związków

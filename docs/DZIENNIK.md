@@ -43,8 +43,6 @@ Format wpisu: data, co zrobione, **liczby**, wniosek.
 - `CLAUDE.md` wyjęty z repo (zostaje lokalnie, w `.gitignore`).
 
 ### RRRR-MM-DD — Inicjalizacja repo
-- Struktura repo przygotowana, `src/utils.py` przeniesiony 1:1 z
-  ivnbl/QSAR_interpretability (commit 6fd2cf9).
-- Ocena przenośności starego kodu: `docs/OCENA_STAREGO_REPO.md`.
+- Struktura repo przygotowana, `src/utils.py` gotowy do użycia.
 - Decyzje metodologiczne do podjęcia: `docs/DECYZJE.md` (D0 najpierw).
 - Nic jeszcze nie policzone.

@@ -1,21 +1,20 @@
 """
 explain.py — wyjaśnialność.
 
-Z poprzedniego projektu przenosi się tu niemal cała infrastruktura:
-  - TreeSHAP (interventional) dla RF/XGB/LGBM
-  - GradientSHAP (captum) dla MLP
+Infrastruktura dostępna w utils.py:
   - utils.patch_xgb()        — obejście formatu base_score w XGBoost 2.0+
   - utils.expand_shap_to_fp() — powrót z przestrzeni po VarianceThreshold
                                 do pełnych 2048 bitów
   - utils.get_bit_fragment_img() / draw_fragment_grid() — bit -> obrazek fragmentu
 
-Co NIE przenosi się wprost:
-  - Miary EH1 (stabilność między seedami), EH2 (rozplecenie receptorów),
-    EH4 (entropia atrybucji). To były hipotezy poprzedniego projektu.
-    Tutaj mogą wrócić jako kontrola jakości, nie jako cel — patrz DECYZJE (D9).
-  - Benchmark farmakoforowy. SMARTS z poprzedniego projektu opisują farmakofory
-    D2 / 5-HT2A. Dla 5-HT7 trzeba je zdefiniować od zera z literatury.
-    To jest realna praca literaturowa, nie zmiana stałej w kodzie.
+Do napisania tutaj: liczenie atrybucji (TreeSHAP dla RF/XGB/LGBM, GradientSHAP
+dla MLP) oraz kontrole jakości wyjaśnień — zgodność między metodami i
+stabilność między seedami. Patrz docs/DECYZJE.md (D9).
+
+Benchmark farmakoforowy (sprawdzenie, czy model wskazuje fragmenty, które
+chemik uznałby za odpowiedzialne za powinowactwo) wymaga zdefiniowania wzorców
+SMARTS dla 5-HT7 na podstawie literatury. To realna praca literaturowa, nie
+zmiana stałej w kodzie.
 """
 
 from __future__ import annotations
@@ -36,8 +35,8 @@ def tree_shap(model, X_background, X_explain, selector=None) -> np.ndarray:
         Jeśli podany, wynik przechodzi przez expand_shap_to_fp(), żeby
         atrybucje z różnych modeli dały się porównywać bit-w-bit.
 
-    TODO: 1:1 z 03_explanations.ipynb, cela 7. Pamiętaj o patch_xgb() przed
-          wywołaniem shap.TreeExplainer na modelu XGBoost.
+    TODO: implementacja. Pamiętaj o patch_xgb() przed wywołaniem
+          shap.TreeExplainer na modelu XGBoost.
     """
     raise NotImplementedError
 
@@ -45,7 +44,7 @@ def tree_shap(model, X_background, X_explain, selector=None) -> np.ndarray:
 def gradient_shap(model, X_background, X_explain, device=None) -> np.ndarray:
     """GradientSHAP (captum) dla modeli MLP.
 
-    TODO: 1:1 z 03_explanations.ipynb, cela 8.
+    TODO: implementacja.
     """
     raise NotImplementedError
 
@@ -55,11 +54,12 @@ def consistency_check(attr_dict: dict[str, np.ndarray]) -> "pd.DataFrame":
 
     Notes
     -----
-    W poprzednim projekcie GradientSHAP, Integrated Gradients, DeepLIFT i
-    TreeSHAP zgadzały się przy rho >= 0.95. To była kontrola wstępna: jeśli
-    dwie metody dają inny ranking, to nie wiadomo, którą interpretować.
-    Zrób tę kontrolę ZANIM zaczniesz opowiadać o fragmentach — jest tania i
-    ratuje przed interpretowaniem artefaktu metody.
+Kontrola wstępna: jeśli dwie metody wyjaśniania dają inny ranking bitów, to
+    nie wiadomo, którą interpretować. Przy dobrze zachowującym się modelu
+    GradientSHAP, Integrated Gradients, DeepLIFT i TreeSHAP powinny się
+    zgadzać wysoko (rho rzędu 0.9+). Zrób tę kontrolę ZANIM zaczniesz
+    opowiadać o fragmentach — jest tania i ratuje przed interpretowaniem
+    artefaktu metody.
 
     TODO: implementacja (scipy.stats.spearmanr / kendalltau).
     """
@@ -71,10 +71,11 @@ def stability_check(train_fn, X, y, seeds=(0, 1, 2, 3, 4)) -> "pd.DataFrame":
 
     Notes
     -----
-    EH1 z poprzedniego projektu, tutaj w roli kontroli jakości. Jeśli Kendall
-    tau między seedami jest niski (poprzednio: 0.62 dla podejścia post-hoc),
-    to pojedyncza mapa fragmentów dla związku wiodącego jest w dużej mierze
-    szumem i nie wolno jej przedstawiać jako wniosku.
+    Kontrola jakości. Jeśli Kendall tau między seedami jest niski, to
+    pojedyncza mapa fragmentów dla związku wiodącego jest w dużej mierze
+    szumem i nie wolno jej przedstawiać jako wniosku. Szczególnie dotyczy to
+    atrybucji liczonych z różnicy dwóch niezależnych modeli — tam szum obu
+    modeli się nakłada.
 
     Minimum: 5 seedów. Raportuj średnią i SD tau.
 
@@ -94,11 +95,12 @@ def explain_compound(smiles: str, model, selector, scaler,
 
     Notes
     -----
-    To jest produkt końcowy projektu dla związków wiodących. Uwaga na pułapkę
-    z poprzedniego projektu: duże atrybucje NIE oznaczają, że model jest pewny.
-    Dla kofeiny (związek spoza domeny) największa pojedyncza atrybucja w całym
-    benchmarku wynosiła 0.51. Zawsze pokazuj mapę fragmentów RAZEM z oceną
-    domeny stosowalności z applicability.py.
+    To jest produkt końcowy projektu dla związków wiodących. Uwaga na pułapkę:
+    duże atrybucje NIE oznaczają, że model jest pewny. Cząsteczka spoza domeny
+    treningowej potrafi dostać największe atrybucje w całym zestawie, bo model
+    rozdziela wkłady między wyuczone wzorce, które następnie się kasują.
+    Zawsze pokazuj mapę fragmentów RAZEM z oceną domeny stosowalności
+    z applicability.py.
 
     TODO: implementacja.
     """
@@ -110,9 +112,8 @@ def atom_attribution(smiles: str, shap_vec: np.ndarray) -> dict[int, float]:
 
     Notes
     -----    
-    Nowe względem poprzedniego projektu, które zostawało na poziomie bitów i
-    obrazków fragmentów. Dla prezentacji czytelniejsza jest jedna cząsteczka z
-    pokolorowanymi atomami niż siatka 12 fragmentów.
+    Dla prezentacji czytelniejsza jest jedna cząsteczka z pokolorowanymi
+    atomami niż siatka 12 osobnych fragmentów.
 
     Ostrzeżenie metodologiczne: bity Morgana nakładają się na siebie (ten sam
     atom należy do wielu środowisk o różnym promieniu), więc rzutowanie

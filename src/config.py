@@ -17,7 +17,6 @@ MODELS    = ROOT / "models"
 FIGURES   = ROOT / "reports" / "figures"
 
 # ── Cele ChEMBL ───────────────────────────────────────────────────────────────
-# D2: potwierdzony w poprzednim projekcie.
 # 5-HT7: CHEMBL3356 to prawdopodobnie ludzki HTR7 (UniProt P34969), ALE
 #        TODO [KROK 1]: potwierdź w ChEMBL, że to single protein / Homo sapiens
 #        i sprawdź, ile jest rekordów Ki. Zapisz liczbę w docs/DZIENNIK.md.
@@ -27,8 +26,8 @@ TARGETS = {
 }
 
 # ── Filtr typu oznaczenia ─────────────────────────────────────────────────────
-# Poprzedni projekt: Ki only, bo przy odejmowaniu dwóch pKi mieszanie formatów
-# oznaczeń wprowadza systematyczne przesunięcie (Kalliokoski 2013).
+# Domyślnie Ki only: przy odejmowaniu dwóch pKi mieszanie formatów oznaczeń
+# wprowadza systematyczne przesunięcie (Kalliokoski 2013).
 # TODO [DECYZJA D2]: jeżeli 5-HT7 ma za mało Ki, rozważ dopuszczenie IC50
 #                    z jawną kolumną 'assay_type' i kontrolą tego efektu.
 KI_ONLY         = ["Ki"]
@@ -51,7 +50,7 @@ ACTIVITY_THRESHOLD_PKI = 7.0          # Ki ≈ 100 nM
 MIN_OVERLAP_FOR_DELTA = 500
 
 # ── Reprezentacja molekularna ─────────────────────────────────────────────────
-# Odziedziczone z poprzedniego projektu (src/utils.py: N_FP, RADIUS, N_PHYS).
+# Stałe reprezentacji są w src/utils.py (N_FP, RADIUS, N_PHYS).
 # TODO [DECYZJA D4]: czy zostajemy przy ECFP4/2048 + 9 deskryptorów, czy
 #                    testujemy wariant (np. ECFP6, FCFP, counts zamiast bitów,
 #                    pełny zestaw deskryptorów RDKit)? Jeśli testujemy —
@@ -62,7 +61,7 @@ VARIANCE_THRESHOLD = 0.01
 SEED        = 42
 TRAIN_FRAC  = 0.70
 VAL_FRAC    = 0.15
-# TODO [DECYZJA D6]: split scaffoldowy (jak poprzednio) czy scaffoldowy +
+# TODO [DECYZJA D6]: split scaffoldowy sam, czy scaffoldowy +
 #                    sprawdzenie, czy 30 nowych związków nie dzieli scaffoldu
 #                    ze zbiorem treningowym? To drugie jest ostrzejsze i
 #                    bardziej uczciwe wobec zadania prospektywnego.

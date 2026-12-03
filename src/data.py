@@ -2,11 +2,10 @@
 data.py — pobranie i kuracja danych D2 / 5-HT7.
 
 Cała ciężka robota (REST z paginacją, retry, konwersja do pChEMBL, usuwanie soli,
-kanonikalizacja, agregacja replik medianą) jest już zrobiona w src/utils.py
-przeniesionym z poprzedniego projektu. Ten plik to warstwa na to: składa zbiory
-per-receptor, buduje zbiór overlap i zapisuje wynik.
+kanonikalizacja, agregacja replik medianą) jest już w src/utils.py. Ten plik to
+warstwa na to: składa zbiory per-receptor, buduje zbiór overlap i zapisuje wynik.
 
-Do zaimplementowania przez autora. Każda funkcja ma kontrakt w docstringu.
+Do zaimplementowania. Każda funkcja ma kontrakt w docstringu.
 """
 
 from __future__ import annotations
@@ -52,8 +51,8 @@ def fetch_all(targets: dict | None = None,
 def add_representations(df: pd.DataFrame) -> pd.DataFrame:
     """Dodaj kolumny 'fp' (ECFP4) i 'scaffold' (Murcko), usuń wiersze bez fp.
 
-    TODO: to dosłownie komórka 5 z reference/qsar_interpretability/01_data.ipynb.
-          Możesz ją przenieść 1:1 — to twój kod.
+    TODO: get_fp() i get_scaffold() z utils.py, zastosowane kolumnowo;
+          wiersze z fp = None odpadają.
     """
     raise NotImplementedError
 
@@ -71,14 +70,14 @@ def build_overlap(dfs: dict[str, pd.DataFrame],
     Notes
     -----
     KRYTYCZNY MOMENT PROJEKTU. Wypisz len(overlap) i porównaj z
-    config.MIN_OVERLAP_FOR_DELTA. W poprzednim projekcie (D2/5-HT2A) overlap
-    miał ~2 700 związków. 5-HT7 jest słabiej obsadzony w ChEMBL, więc overlap
-    może być rzędu setek. Jeżeli wyjdzie mało:
+    config.MIN_OVERLAP_FOR_DELTA. 5-HT7 jest w ChEMBL słabiej obsadzony niż
+    D2, więc overlap może wyjść rzędu setek, a nie tysięcy. Jeżeli wyjdzie mało:
       - ENDPOINT "delta" przestaje mieć sens (za mało danych na bezpośrednie
         modelowanie różnicy),
       - zostają dwa niezależne modele pKi i ewentualne odejmowanie predykcji
-        post-hoc, ze świadomością, że szum się sumuje (poprzedni projekt:
-        podejście post-hoc miało najniższą stabilność wyjaśnień, τ = 0.62).
+        post-hoc. Uwaga: różnica dwóch niezależnych predykcji ma większy błąd
+        niż każda z nich osobno, a atrybucje SHAP liczone z takiej różnicy są
+        wyraźnie mniej stabilne niż z modelu trenowanego wprost na ΔpKi.
 
     Nie podejmuj tej decyzji w kodzie. Policz i wpisz liczbę do
     docs/DECYZJE.md (D1), potem wybierz.
@@ -97,8 +96,9 @@ def save_processed(dfs: dict[str, pd.DataFrame],
                    splits: dict) -> None:
     """Zapisz wszystko, co potrzebne do kolejnych kroków.
 
-    Poprzedni projekt używał jednego data.pkl z pickle. Działa, ale pickle nie
-    jest przenośny między wersjami pandas/numpy.
+    Jeden plik .pkl jest najprostszy, ale pickle nie jest przenośny między
+    wersjami pandas/numpy — po aktualizacji środowiska może przestać się
+    odczytywać.
 
     TODO [DECYZJA D7]: zostajemy przy pickle (prostsze, zgodne ze starym kodem)
                        czy parquet + osobny JSON na indeksy splitów (trwalsze)?
@@ -125,8 +125,8 @@ def leakage_check(new_compounds: pd.DataFrame,
 
     Notes
     -----
-    Nowe względem poprzedniego projektu i obowiązkowe. Jeżeli związek "nowy"
-    siedzi już w ChEMBL z pomiarem Ki, to predykcja na nim nie jest predykcją.
+    Krok obowiązkowy. Jeżeli związek "nowy" siedzi już w ChEMBL z pomiarem Ki,
+    to predykcja na nim nie jest predykcją.
     Trzy poziomy do sprawdzenia, w tej kolejności:
       1. identyczne kanoniczne SMILES
       2. identyczny scaffold Murcko (to nie wyciek, ale podnosi optymizm oceny)

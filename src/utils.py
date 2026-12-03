@@ -1,16 +1,13 @@
 """
 utils.py — shared helper functions.
 
-PRZENIESIONE 1:1 z poprzedniego projektu autora:
-https://github.com/ivnbl/QSAR_interpretability (plik utils.py, commit 6fd2cf9)
+Moduł gotowy do użycia i receptor-agnostyczny: fetch_curate(), get_fp(),
+get_scaffold(), get_physchem(), splity scaffoldowe i narzędzia SHAP działają
+dla dowolnej pary celów ChEMBL, więc D2/5-HT7 nie wymaga tu zmian.
 
-Ten kod jest celowo nietknięty. Jest receptor-agnostyczny: fetch_curate(),
-get_fp(), get_scaffold(), get_physchem(), splity scaffoldowe i narzędzia SHAP
-działają dla dowolnej pary celów ChEMBL, więc D2/5-HT7 nie wymaga tu zmian.
-
-Jedyne, co warto przemyśleć (patrz docs/DECYZJE.md):
+Warto mieć świadomość (patrz docs/DECYZJE.md):
   - N_PHYS = 9 deskryptorów fizykochemicznych — czy to wystarczy dla 5-HT7
-  - RADIUS / N_FP — ECFP4 2048 bitów odziedziczone bez ponownego sprawdzenia
+  - RADIUS / N_FP — ECFP4 2048 bitów to wartości domyślne, nie wynik testu
   - fetch_curate agreguje repliki medianą i nie zapisuje ich rozrzutu
 """
 

@@ -1,12 +1,12 @@
 """
 applicability.py — domena stosowalności i niepewność predykcji.
 
-NOWY MODUŁ. W poprzednim projekcie go nie było i to był jego największy problem
-praktyczny: na kontrolach nieaktywnych (kofeina, atropina, nalokson) model
-przypisywał atrybucje tak duże jak dla prawdziwie selektywnych leków, bo ChEMBL
-zawiera prawie wyłącznie związki aktywne i model nigdy nie widział
-"nieaktywności". Przy ocenie 30 nowych związków to przestaje być ciekawostką w
-limitacjach — bez tego modułu ranking 30 związków nie ma interpretacji.
+Moduł kluczowy dla tego projektu. Model trenowany na ChEMBL nie ma pojęcia
+"nieaktywny": baza zawiera prawie wyłącznie związki aktywne, więc model nigdy
+nie widzi nieaktywności i nie umie jej reprezentować. Dla cząsteczki spoza
+rozkładu treningowego rozdziela atrybucje między wyuczone wzorce i potrafi
+zwrócić dużą, pewnie wyglądającą liczbę bez podstaw. Bez tego modułu ranking
+30 niezmierzonych związków nie ma interpretacji.
 
 Zasada: każda predykcja wychodzi z tego projektu z trzema liczbami, nie jedną.
     pKi_pred   |   przedział / miara niepewności   |   flaga domeny

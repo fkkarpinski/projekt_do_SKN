@@ -2,8 +2,8 @@
 splits.py — podział danych.
 
 Funkcje three_way_scaffold_split(), scaffold_split() i scaffold_kfold()
-są już w utils.py (przeniesione 1:1). Ten plik dodaje tylko to, czego poprzedni
-projekt nie potrzebował, a ten potrzebuje.
+są już w utils.py. Ten plik dodaje raportowanie splitu i kontrole potrzebne
+przy zadaniu prospektywnym.
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ def check_new_compounds_vs_train(new_smiles: list[str],
 
     Notes
     -----
-    Nowe w tym projekcie. Jeśli związek wiodący ma scaffold obficie
+    Jeśli związek wiodący ma scaffold obficie
     reprezentowany w treningu, predykcja na nim jest w zasadzie interpolacją
     i można jej ufać bardziej. Jeśli scaffold jest nowy — model ekstrapoluje
     i to musi być widoczne w tabeli wyników obok predykcji, nie w przypisie.

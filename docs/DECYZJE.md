@@ -1,8 +1,9 @@
 # Decyzje metodologiczne
 
 Każda z tych decyzji zmienia wynik projektu i każda jest do obrony na
-prezentacji. Nie są odziedziczone po poprzednim projekcie automatycznie —
-niektóre tam były uzasadnione warunkami, których tu nie ma.
+prezentacji. Żadna nie jest domyślna „bo tak się robi" — warunki tego
+projektu (mniejszy zbiór 5-HT₇, zadanie prospektywne) zmieniają część
+typowych wyborów.
 
 Format: zapisz wybór, datę i **jedno zdanie uzasadnienia**. Jeśli uzasadnienie
 nie daje się napisać w jednym zdaniu, decyzja nie jest jeszcze podjęta.
@@ -76,7 +77,7 @@ Zależy od liczby związków w zbiorze overlap (Krok 1).
 
 | Wariant | Kiedy sensowny | Koszt |
 |---|---|---|
-| dwa osobne modele regresji pKi (D₂, 5-HT₇) | zawsze; każdy receptor uczy się na swoim pełnym zbiorze | odejmowanie predykcji wzmacnia szum (poprzedni projekt: τ = 0.62 vs 0.80) |
+| dwa osobne modele regresji pKi (D₂, 5-HT₇) | zawsze; każdy receptor uczy się na swoim pełnym zbiorze | różnica dwóch niezależnych predykcji ma większy błąd niż każda z nich, a atrybucje liczone z tej różnicy są wyraźnie mniej stabilne |
 | jeden model na ΔpKi | tylko gdy overlap jest duży (`config.MIN_OVERLAP_FOR_DELTA = 500`) | traci wszystkie związki zmierzone na jednym receptorze |
 | klasyfikacja aktywny/nieaktywny | gdy danych jest mało i regresja nie wychodzi | traci rozdzielczość; ranking 30 związków staje się grubszy |
 
@@ -125,7 +126,7 @@ grubo powyżej 7, próg nie rozdziela niczego.
 ## D4. Reprezentacja molekularna
 
 Odziedziczone: ECFP4 (Morgan radius 2), 2048 bitów + 9 deskryptorów
-fizykochemicznych. Działało poprzednio i jest to rozsądny domyślny wybór.
+fizykochemicznych. To rozsądny domyślny wybór i standard w QSAR.
 
 Pytanie nie jest "czy to dobre", a "czy wiesz, dlaczego to wybrałeś". Warianty
 warte godziny sprawdzenia: counts zamiast bitów, ECFP6, FCFP (farmakoforowe),
@@ -166,7 +167,7 @@ podobieństw leave-one-out we własnym zbiorze treningowym
 Odziedziczone: scaffoldowy 70/15/15 po scaffoldach Murcko. Słusznie — split
 losowy przy seriach analogów z ChEMBL daje R² zawyżone i bezwartościowe.
 
-Pytanie dodatkowe, którego poprzedni projekt nie miał: czy sprawdzasz, że
+Pytanie dodatkowe, specyficzne dla zadania prospektywnego: czy sprawdzasz, że
 30 nowych związków nie dzieli scaffoldów ze zbiorem treningowym? Jeśli dzielą,
 predykcja jest interpolacją (dobrze), ale ocena na zbiorze testowym
 przeszacowuje to, jak model radzi sobie z nowymi scaffoldami.
@@ -202,21 +203,23 @@ walidacyjnym 5-HT₇ przy 15%?
 
 ---
 
-## D9. Ile z aparatu wyjaśnialności poprzedniego projektu zostaje?
+## D9. Jak daleko idziesz z wyjaśnialnością?
 
-Zostaje na pewno: SHAP (TreeSHAP + GradientSHAP), mapowanie bit → fragment,
-kontrola zgodności między metodami.
+Minimum obowiązkowe: SHAP (TreeSHAP dla drzew, GradientSHAP dla MLP),
+mapowanie bit → fragment, kontrola zgodności między metodami.
 
-Do rozważenia jako kontrola jakości, nie jako cel:
-- **stabilność między seedami** (EH1) — zalecane. Jeśli ranking atrybucji nie
-  jest powtarzalny, mapa fragmentów związku wiodącego jest w dużej części
-  szumem i nie wolno jej przedstawiać jako wniosku. 5 seedów, raportuj
-  średnie Kendall τ i SD.
-- entropia atrybucji (EH4) — opcjonalnie
-- benchmark odzyskiwania farmakoforów (EH3) — **wymaga zbudowania od zera dla
-  5-HT₇**, bo SMARTS z poprzedniego projektu dotyczą D₂/5-HT₂A. To dni pracy
-  literaturowej. Decyzja: robisz, czy zostajesz przy jakościowej analizie
-  2–3 związków wiodących?
+Do rozważenia:
+- **stabilność między seedami** — zalecane. Jeśli ranking atrybucji nie jest
+  powtarzalny między przebiegami, mapa fragmentów związku wiodącego jest
+  w dużej części szumem i nie wolno jej przedstawiać jako wniosku. 5 seedów,
+  raportuj średnie Kendall τ i SD.
+- entropia atrybucji (czy wyjaśnienia są skupione na kilku fragmentach, czy
+  rozmyte po całej cząsteczce) — opcjonalnie
+- **benchmark odzyskiwania farmakoforów** — sprawdzenie, czy model wskazuje
+  fragmenty, które chemik uznałby za odpowiedzialne za powinowactwo. Wymaga
+  zebrania z literatury wzorców SMARTS dla 5-HT₇ i listy ligandów
+  referencyjnych. To dni pracy literaturowej. Decyzja: robisz, czy zostajesz
+  przy jakościowej analizie 2–3 związków wiodących?
 
 **Wybór:** _(do uzupełnienia)_ **Data:** · **Uzasadnienie:**
 
