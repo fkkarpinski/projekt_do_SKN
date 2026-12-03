@@ -1,0 +1,3 @@
+compound_id,name,smiles,is_lead,source,notes,exp_Ki_D2_nM,exp_Ki_5HT7_nM
+CMP-001,,,,FALSE,,,
+CMP-002,,,,TRUE,,,

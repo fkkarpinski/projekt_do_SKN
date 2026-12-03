@@ -1,0 +1,44 @@
+# Dane i artefakty (odtwarzalne z notebooków)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.npy
+*.npz
+
+# Wykresy — commituj świadomie te do raportu (git add -f)
+reports/figures/*.png
+!reports/figures/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Optuna / cache
+*.db
+.cache/
+
+# Kontekst dla Claude — tylko lokalnie, nie w repo
+CLAUDE.md
+
+# System
+.DS_Store
+Thumbs.db
+
+docs/DECYZJE.md
+docs/DZIENNIK.md
+docs/PLAN.md
