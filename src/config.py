@@ -68,6 +68,24 @@ VAL_FRAC    = 0.15
 #                    bardziej uczciwe wobec zadania prospektywnego.
 SPLIT_STRATEGY = "scaffold_3way"
 
+# ── Kryterium rankingu 30 nowych związków ─────────────────────────────────────
+# DECYZJA D0: profil dualny — wysokie powinowactwo do OBU receptorów.
+# Ustawienie wstępne z 2026-12-03, bez poparcia w literaturze; patrz
+# docs/DECYZJE.md (D0), gdzie opisane są dwie rzeczy do domknięcia.
+#
+#   'dual'            wysokie pKi na D2 I na 5-HT7            <-- wybrane
+#   '5ht7_affinity'   tylko 5-HT7; D2 jako informacja o ryzyku
+#   'selective_5ht7'  wysokie 5-HT7 przy niskim D2
+#   'selective_d2'    odwrotnie
+RANK_CRITERION = "dual"
+
+# Jak złożyć dwie predykcje w jedną liczbę rankingu. To NIE jest szczegół
+# techniczny: 'min' traktuje związek jako tak dobry, jak jego słabszy
+# receptor, 'mean' dopuszcza nierównowagę między receptorami. Dla profilu
+# dualnego 'min' jest zwykle uczciwsze.
+# TODO [DECYZJA D0, punkt 1]: wybierz i uzasadnij.
+DUAL_AGGREGATION = "min"       # 'min' | 'mean' | 'sum'
+
 # ── Domena stosowalności ──────────────────────────────────────────────────────
 # TODO [DECYZJA D5]: próg podobieństwa, poniżej którego predykcja jest
 #                    raportowana jako "poza domeną". 0.4 Tanimoto do

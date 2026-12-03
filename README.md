@@ -43,7 +43,6 @@ wynik cokolwiek znaczył.
 .
 ├── README.md
 ├── requirements.txt
-├── CLAUDE.md                     kontekst projektu dla sesji z Claude
 ├── src/
 │   ├── utils.py                  ← PRZENIESIONE 1:1 z poprzedniego projektu
 │   ├── config.py                 cele ChEMBL, progi, stałe        [TODO]

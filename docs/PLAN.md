@@ -13,11 +13,19 @@ jest skończony.
 
 ## Krok 0 — Decyzje i ustalenia (przed kodem)
 
-Przeczytaj [`DECYZJE.md`](DECYZJE.md). Odpowiedz na **D0** (pożądany profil
-farmakologiczny) i na pytania otwarte 1–5. Reszta decyzji potrzebuje liczb
-z Kroku 1, więc wraca później.
+Przeczytaj [`DECYZJE.md`](DECYZJE.md).
 
-**Kryterium wykonania:** w `DECYZJE.md` wypełnione D0 i pytania otwarte.
+**D0 jest ustawione wstępnie: profil dualny** (wysokie powinowactwo do obu
+receptorów), `config.RANK_CRITERION = "dual"`. To odblokowuje kryterium
+rankingu, ale nie zamyka sprawy — zostają dwie rzeczy: wybór agregacji
+(`min` vs `mean`, patrz D0 punkt 1) i odpowiedź, czy wysokie powinowactwo do
+D₂ jest w PTSD celem, czy obciążeniem. Drugie wymaga przeglądu literatury
+i może odwrócić decyzję na `selective_5ht7`.
+
+Zostają pytania otwarte 1–5. Reszta decyzji potrzebuje liczb z Kroku 1.
+
+**Kryterium wykonania:** w `DECYZJE.md` D0 poparte literaturą (albo świadomie
+oznaczone jako roboczy wybór) i odpowiedzi na pytania otwarte.
 
 ---
 

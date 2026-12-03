@@ -39,8 +39,34 @@ Pytania sprawdzające, zanim uznasz to za zamknięte:
   powie ci, czy związek jest agonistą czy antagonistą 5-HT₇, a dla PTSD to
   jest różnica kierunkowa. Trzeba to napisać w limitacjach.
 
-**Wybór:** _(do uzupełnienia)_
-**Data:** · **Uzasadnienie:** · **Źródła:**
+**Wybór:** **profil dualny** — wysokie powinowactwo do obu receptorów
+(D₂ i 5-HT₇). Ustawienie wstępne, do zrewidowania.
+**Data:** 2026-12-03
+**Uzasadnienie:** decyzja robocza, żeby odblokować kryterium rankingu;
+nie jest jeszcze poparta literaturą.
+**Źródła:** _(do uzupełnienia)_
+
+Co to oznacza w kodzie: `config.RANK_CRITERION = "dual"`, a
+`screen.rank()` szereguje po obu predykcjach jednocześnie (konkretna
+funkcja scoringowa jest do wyboru — patrz TODO w `src/screen.py`).
+
+⚠ Dwie rzeczy, które trzeba domknąć, zanim to przestanie być „póki co":
+
+1. **Czym w profilu dualnym jest „wysokie"?** Dwie predykcje trzeba złożyć
+   w jedną liczbę i to nie jest neutralne. Minimum z dwóch pKi (związek jest
+   tak dobry, jak jego słabszy receptor) daje inny ranking niż średnia
+   (dopuszcza nierównowagę) i niż suma. Minimum jest zwykle uczciwsze dla
+   profilu dualnego, bo nie nagradza związku bardzo mocnego na jednym
+   receptorze i słabego na drugim.
+2. **Czy wysokie powinowactwo do D₂ jest celem, czy obciążeniem?** To jest
+   właściwe pytanie farmakologiczne pod spodem. Antagonizm 5-HT₇ ma
+   literaturę w kontekście snu REM, wygaszania śladu lękowego i działania
+   przeciwdepresyjnego. Rola D₂ w PTSD jest słabiej ugruntowana, a wysokie
+   powinowactwo do D₂ wiąże się z ryzykiem objawów pozapiramidowych.
+   Jeśli po przeglądzie literatury wyjdzie, że D₂ jest liability, decyzja
+   zmienia się na `selective_5ht7` i ranking się odwraca dla części związków.
+   Zanotuj, dlaczego zostajesz przy profilu dualnym (np. bo 2-3 związki
+   wiodące zostały zaprojektowane jako dualne) — albo zmień wybór.
 
 ---
 

@@ -54,31 +54,50 @@ def score(new_df: pd.DataFrame, models: dict, feature_pipelines: dict) -> pd.Dat
     raise NotImplementedError
 
 
-def rank(scored_df: pd.DataFrame, criterion: str = None) -> pd.DataFrame:
+def rank(scored_df: pd.DataFrame,
+         criterion: str = None,
+         aggregation: str = None) -> pd.DataFrame:
     """Uszereguj związki według jawnego kryterium.
 
     Parameters
     ----------
     criterion : str
-        TODO [DECYZJA D1] — to zależy od tego, jaki profil farmakologiczny
-        uznasz za pożądany w kontekście PTSD. Warianty do rozważenia:
+        Domyślnie config.RANK_CRITERION. DECYZJA D0 jest podjęta wstępnie:
+        **'dual'** — wysokie powinowactwo do OBU receptorów.
+    aggregation : str
+        Domyślnie config.DUAL_AGGREGATION. Jak złożyć dwie predykcje w jedną
+        liczbę: 'min' | 'mean' | 'sum'.
 
-          '5ht7_affinity'   — tylko pKi na 5-HT7, D2 jako informacja o ryzyku
-          'dual'            — wysokie pKi na obu receptorach
-          'selective_5ht7'  — wysokie 5-HT7 przy niskim D2 (ΔpKi)
-          'selective_d2'    — odwrotnie
+    Notes
+    -----
+    Profil dualny wymaga złożenia pKi_D2 i pKi_5HT7 w jedną liczbę, a to nie
+    jest neutralne:
 
-        To nie jest decyzja techniczna. Antagonizm 5-HT7 ma literaturę w
-        kontekście snu REM, wygaszania śladu lękowego i działania
-        przeciwdepresyjnego; rola D2 w PTSD jest słabiej ugruntowana i
-        wysokie powinowactwo do D2 może być liability (objawy
-        pozapiramidowe), nie korzyścią. Dopóki tego nie ustalisz, ranking
-        30 związków nie ma zdefiniowanego "lepiej".
+      'min'   związek jest tak dobry, jak jego SŁABSZY receptor. Nie nagradza
+              cząsteczki bardzo mocnej na jednym i słabej na drugim — dla
+              profilu dualnego zwykle najuczciwsze.
+      'mean'  dopuszcza nierównowagę; związek z pKi 9.5 / 6.0 wypadnie tak
+              samo jak 7.75 / 7.75, choć to zupełnie inne profile.
+      'sum'   jak 'mean', tylko bez skalowania.
 
-        Napisz uzasadnienie z cytowaniami w docs/DECYZJE.md, potem zakoduj
-        je tutaj jako jedną funkcję scoringową.
+    Jeżeli wybierzesz 'mean' albo 'sum', dodaj do tabeli kolumnę z różnicą
+    |pKi_D2 − pKi_5HT7|, żeby nierównowaga była widoczna, a nie ukryta
+    w średniej.
 
-    TODO: implementacja po podjęciu D1.
+    ⚠ D0 jest ustawieniem wstępnym, nie zamkniętą decyzją. Otwarte pytanie
+    farmakologiczne: czy wysokie powinowactwo do D2 jest w PTSD celem, czy
+    obciążeniem (ryzyko objawów pozapiramidowych)? Jeśli literatura wskaże
+    drugie, kryterium zmienia się na 'selective_5ht7' i ranking odwraca się
+    dla części związków. Patrz docs/DECYZJE.md (D0).
+
+    ⚠ Nie sortuj wyniku samą predykcją. Flaga domeny stosowalności i
+    szerokość przedziału muszą być w tabeli obok rankingu — związek z wysoką
+    predykcją i flagą "poza domeną" nie jest kandydatem, jest ostrzeżeniem.
+
+    TODO: implementacja. Dla 'dual' + 'min' to w zasadzie jedna linia
+          (np. scored_df[['pKi_D2_pred','pKi_5HT7_pred']].min(axis=1)),
+          ale napisz ją razem z kolumną pomocniczą pokazującą, który
+          receptor jest wąskim gardłem dla danego związku.
     """
     raise NotImplementedError
 

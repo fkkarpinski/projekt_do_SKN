@@ -33,6 +33,15 @@ Format wpisu: data, co zrobione, **liczby**, wniosek.
 
 <!-- dopisuj poniżej, najnowsze na górze -->
 
+### 2026-12-03 — D0 ustawione wstępnie
+- **D0 = profil dualny** (wysokie powinowactwo do D2 i 5-HT7).
+  `config.RANK_CRITERION = "dual"`, `config.DUAL_AGGREGATION = "min"`.
+- Wybór roboczy, bez poparcia w literaturze. Do domknięcia: (1) agregacja
+  dwóch pKi w jedną liczbę rankingu, (2) czy wysokie powinowactwo do D2 jest
+  w PTSD celem, czy obciążeniem — jeśli obciążeniem, decyzja zmienia się na
+  `selective_5ht7`.
+- `CLAUDE.md` wyjęty z repo (zostaje lokalnie, w `.gitignore`).
+
 ### RRRR-MM-DD — Inicjalizacja repo
 - Struktura repo przygotowana, `src/utils.py` przeniesiony 1:1 z
   ivnbl/QSAR_interpretability (commit 6fd2cf9).
